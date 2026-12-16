@@ -1,0 +1,2679 @@
+<!DOCTYPE html>
+<html lang="mn" data-theme="light" data-motion="full">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Нойр цаг — Нойрны чанар, үе шат ба сэргээлтийн шинжилгээ</title>
+  <style>
+    /* ==========================================================================
+       1. ӨНГӨНИЙ СИСТЕМ, ХҮРТЭЭМЖ БА WCAG 2.2 ТОХИРГОО (ЦАГААН / ХАР / ӨНДӨР ЯЛГАРАЛ)
+       ========================================================================== */
+    :root {
+      --font-scale: 1;
+      --bg-page: #f4f7fb;
+      --bg-surface: #ffffff;
+      --bg-surface-alt: #eaf0f8;
+      --bg-header: rgba(255, 255, 255, 0.96);
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #475569;
+      --border-color: #cbd5e1;
+      --border-strong: #64748b;
+
+      --accent-primary: #1d4ed8;
+      --accent-primary-hover: #1e40af;
+      --accent-on-primary: #ffffff;
+      --accent-soft: #dbeafe;
+
+      --stage-light: #0284c7;
+      --stage-deep: #1e3a8a;
+      --stage-rem: #6d28d9;
+      --stage-awake: #b45309;
+
+      --status-good-bg: #dcfce7;
+      --status-good-text: #14532d;
+      --status-warn-bg: #fef3c7;
+      --status-warn-text: #78350f;
+      --status-danger-bg: #fee2e2;
+      --status-danger-text: #7f1d1d;
+
+      --focus-ring: #0369a1;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.09);
+      --radius-sm: 0.625rem;
+      --radius-md: 1rem;
+      --radius-lg: 1.375rem;
+      --transition-speed: 0.22s;
+    }
+
+    /* ХАР ГОРИМ (DARK MODE) — >= 4.5:1 ялгарал */
+    [data-theme="dark"] {
+      --bg-page: #090e1a;
+      --bg-surface: #111827;
+      --bg-surface-alt: #1e293b;
+      --bg-header: rgba(17, 24, 39, 0.96);
+      --text-primary: #f8fafc;
+      --text-secondary: #e2e8f0;
+      --text-muted: #cbd5e1;
+      --border-color: #334155;
+      --border-strong: #94a3b8;
+
+      --accent-primary: #60a5fa;
+      --accent-primary-hover: #93c5fd;
+      --accent-on-primary: #090e1a;
+      --accent-soft: #1e3a8a;
+
+      --stage-light: #38bdf8;
+      --stage-deep: #818cf8;
+      --stage-rem: #c084fc;
+      --stage-awake: #fbbf24;
+
+      --status-good-bg: #064e3b;
+      --status-good-text: #d1fae5;
+      --status-warn-bg: #78350f;
+      --status-warn-text: #fef3c7;
+      --status-danger-bg: #7f1d1d;
+      --status-danger-text: #fee2e2;
+
+      --focus-ring: #38bdf8;
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.45);
+      --shadow-md: 0 12px 30px rgba(0, 0, 0, 0.6);
+    }
+
+    /* ӨНДӨР ЯЛГАРАЛ (HIGH CONTRAST MODE — WCAG AAA >= 7:1) */
+    [data-theme="contrast"] {
+      --bg-page: #000000;
+      --bg-surface: #000000;
+      --bg-surface-alt: #121212;
+      --bg-header: #000000;
+      --text-primary: #ffffff;
+      --text-secondary: #ffffff;
+      --text-muted: #ffff00;
+      --border-color: #ffffff;
+      --border-strong: #ffff00;
+
+      --accent-primary: #ffff00;
+      --accent-primary-hover: #ffd000;
+      --accent-on-primary: #000000;
+      --accent-soft: #1f1f00;
+
+      --stage-light: #00ffff;
+      --stage-deep: #66b2ff;
+      --stage-rem: #ff80ff;
+      --stage-awake: #ffff00;
+
+      --status-good-bg: #003300;
+      --status-good-text: #80ff80;
+      --status-warn-bg: #332600;
+      --status-warn-text: #ffff00;
+      --status-danger-bg: #4d0000;
+      --status-danger-text: #ff9999;
+
+      --focus-ring: #00ffff;
+      --shadow-sm: none;
+      --shadow-md: none;
+    }
+
+    /* ХӨДӨЛГӨӨН БАГАСГАХ (REDUCE MOTION) */
+    [data-motion="reduced"] *,
+    [data-motion="reduced"] *::before,
+    [data-motion="reduced"] *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* ==========================================================================
+       2. СУУРЬ ХЭМЖЭЭ БА ДАВХЦАЛГҮЙ БАЙРЛАЛЫН ДҮРЭМ (ZERO OVERLAP AT 200%)
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: calc(16px * var(--font-scale));
+      scroll-behavior: smooth;
+      scroll-padding-top: 7.5rem;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+      overflow-wrap: break-word;
+      word-wrap: break-word;
+    }
+
+    img, svg, iframe {
+      max-width: 100%;
+    }
+
+    /* Фокус хүрээ (WCAG 2.2 Focus Appearance) */
+    :focus-visible {
+      outline: 3px solid var(--focus-ring);
+      outline-offset: 3px;
+    }
+
+    /* Үндсэн агуулга руу алгасах холбоос (Skip Link) */
+    .skip-link {
+      position: absolute;
+      left: 1rem;
+      top: -100px;
+      z-index: 1000;
+      background: var(--accent-primary);
+      color: var(--accent-on-primary);
+      padding: 0.75rem 1.25rem;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      text-decoration: none;
+      border: 2px solid var(--border-color);
+    }
+
+    .skip-link:focus {
+      top: 1rem;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 78rem;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    /* ==========================================================================
+       3. ДЭЭД ХЭСЭГ (ТОЛГОЙ БА ХҮРТЭЭМЖИЙН ТОХИРУУЛГЫН САМБАР)
+       ========================================================================== */
+    .site-header {
+      position: static;
+      z-index: 90;
+      background: var(--bg-header);
+      border-bottom: 2px solid var(--border-color);
+    }
+
+    /* Зөвхөн өргөн дэлгэц (> 960px) ба үсгийн хэмжээ <= 135% үед л наалддаг болгоно */
+    @media (min-width: 961px) {
+      html:not([data-large-font="true"]) .site-header {
+        position: sticky;
+        top: 0;
+        backdrop-filter: blur(8px);
+      }
+    }
+
+    .header-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem 1rem;
+      padding: 0.65rem 0;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+      color: var(--text-primary);
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    .brand-logo {
+      width: 2.4rem;
+      height: 2.4rem;
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-subtitle {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      line-height: 1.25;
+    }
+
+    /* Жижиг дэлгэц дээрх эвхэх/дэлгэх товч */
+    .drawer-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      min-height: 2.75rem;
+      padding: 0.45rem 0.85rem;
+      border-radius: var(--radius-sm);
+      border: 2px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .drawer-toggle-btn:hover {
+      background: var(--accent-soft);
+    }
+
+    .drawer-toggle-btn[aria-expanded="true"] {
+      background: var(--accent-primary);
+      color: var(--accent-on-primary);
+      border-color: var(--accent-primary);
+    }
+
+    /* Цэс ба Тохиргооны эвхэгдэх хэсэг */
+    .header-drawer {
+      display: none;
+      width: 100%;
+      padding-bottom: 0.65rem;
+    }
+
+    .header-drawer.is-open {
+      display: block;
+    }
+
+    @media (min-width: 961px) {
+      .drawer-toggle-btn {
+        display: none;
+      }
+
+      .header-drawer {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem 1rem;
+        padding-bottom: 0.55rem;
+      }
+    }
+
+    /* Навигаци */
+    .main-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.35rem;
+      margin-bottom: 0.55rem;
+    }
+
+    @media (min-width: 961px) {
+      .main-nav {
+        margin-bottom: 0;
+      }
+    }
+
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.42rem 0.68rem;
+      min-height: 2.6rem;
+      border-radius: var(--radius-sm);
+      color: var(--text-primary);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      border: 1.5px solid transparent;
+      transition: background-color var(--transition-speed), border-color var(--transition-speed);
+    }
+
+    .nav-link:hover {
+      background: var(--bg-surface-alt);
+      border-color: var(--border-color);
+    }
+
+    /* Хүртээмжийн тохируулгын удирдлага (Өнгөний горим, 100%-200% фонт, Хөдөлгөөн) */
+    .a11y-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem 0.85rem;
+      padding: 0.45rem 0.75rem;
+      background: var(--bg-surface-alt);
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-md);
+    }
+
+    .control-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.35rem;
+      min-width: 0;
+    }
+
+    .control-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-right: 0.15rem;
+    }
+
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      min-height: 2.4rem;
+      min-width: 2.4rem;
+      padding: 0.35rem 0.65rem;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color var(--transition-speed), color var(--transition-speed), border-color var(--transition-speed);
+    }
+
+    .pill-btn:hover {
+      background: var(--accent-soft);
+    }
+
+    .pill-btn[aria-pressed="true"] {
+      background: var(--accent-primary);
+      color: var(--accent-on-primary);
+      border-color: var(--accent-primary);
+    }
+
+    /* 100%-200% Фонт хэмжээний гулсуур ба товч */
+    .font-control {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .font-slider {
+      width: 6.5rem;
+      max-width: 100%;
+      accent-color: var(--accent-primary);
+      cursor: pointer;
+      min-height: 2rem;
+    }
+
+    .font-badge {
+      display: inline-block;
+      min-width: 3.2rem;
+      text-align: center;
+      padding: 0.2rem 0.45rem;
+      border-radius: 0.45rem;
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-color);
+      font-weight: 800;
+      font-size: 0.82rem;
+      color: var(--text-primary);
+    }
+
+    /* ==========================================================================
+       4. ТОВЧ БА КАРТЫН ЕРӨНХИЙ ЗАГВАР
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      min-height: 2.85rem;
+      padding: 0.65rem 1.25rem;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: transform var(--transition-speed), background-color var(--transition-speed);
+    }
+
+    .btn-primary {
+      background: var(--accent-primary);
+      color: var(--accent-on-primary);
+      border-color: var(--accent-primary);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-primary-hover);
+      border-color: var(--accent-primary-hover);
+    }
+
+    .btn-secondary {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-surface-alt);
+    }
+
+    .btn-danger {
+      background: var(--status-danger-bg);
+      color: var(--status-danger-text);
+      border-color: var(--status-danger-text);
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-sm);
+      min-width: 0;
+    }
+
+    .section {
+      padding: 2.75rem 0;
+    }
+
+    .section-header {
+      margin-bottom: 1.5rem;
+    }
+
+    .section-eyebrow {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent-primary);
+      background: var(--accent-soft);
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title {
+      margin: 0 0 0.45rem 0;
+      font-size: 1.75rem;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .section-desc {
+      margin: 0;
+      color: var(--text-secondary);
+      max-width: 52rem;
+      font-size: 1rem;
+    }
+
+    /* ==========================================================================
+       5. ТАНИЛЦУУЛГА НҮҮР ХЭСЭГ (HERO — ШУУД БҮРТГЭЛ БИШ, ОЙЛГОМЖТОЙ ТАНИЛЦУУЛГА)
+       ========================================================================== */
+    .hero {
+      padding: 3rem 0 2.25rem 0;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+      gap: 1.75rem;
+      align-items: center;
+    }
+
+    .hero-title {
+      margin: 0.5rem 0 0.85rem 0;
+      font-size: 2.25rem;
+      font-weight: 900;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-lead {
+      margin: 0 0 1.4rem 0;
+      font-size: 1.06rem;
+      color: var(--text-secondary);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-highlights {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+      gap: 0.85rem;
+    }
+
+    .highlight-box {
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 0.9rem 1rem;
+      min-width: 0;
+    }
+
+    .highlight-title {
+      margin: 0 0 0.25rem 0;
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .highlight-text {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .hero-visual {
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-md);
+      min-width: 0;
+    }
+
+    .feature-list {
+      list-style: none;
+      padding: 0;
+      margin: 1rem 0 0 0;
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    .feature-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding: 0.75rem;
+      background: var(--bg-surface-alt);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+    }
+
+    .feature-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2rem;
+      height: 2rem;
+      border-radius: 999px;
+      background: var(--accent-primary);
+      color: var(--accent-on-primary);
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       6. ХЯНАЛТЫН САМБАР БА 0–100 ОНООНЫ АНАЛИТИК
+       ========================================================================== */
+    .period-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+      padding: 1rem 1.25rem;
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-md);
+    }
+
+    .tab-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .record-selector-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      min-width: 0;
+    }
+
+    select, input[type="text"], input[type="time"], input[type="number"], textarea {
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--text-primary);
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 0.55rem 0.75rem;
+      min-height: 2.75rem;
+      max-width: 100%;
+    }
+
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+      gap: 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+
+    /* 0–100 Онооны Цагираг */
+    .score-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      justify-content: center;
+    }
+
+    .score-ring-wrap {
+      position: relative;
+      width: 11.5rem;
+      height: 11.5rem;
+      margin: 0.5rem auto 1rem auto;
+    }
+
+    .score-ring-svg {
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+    }
+
+    .score-ring-bg {
+      fill: none;
+      stroke: var(--bg-surface-alt);
+      stroke-width: 12;
+    }
+
+    .score-ring-fill {
+      fill: none;
+      stroke: var(--accent-primary);
+      stroke-width: 12;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.45s ease;
+    }
+
+    .score-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 0.5rem;
+    }
+
+    .score-value {
+      font-size: 2.35rem;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .score-max {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-top: 0.2rem;
+    }
+
+    .status-pill {
+      display: inline-block;
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.86rem;
+      border: 1px solid currentColor;
+    }
+
+    .status-good {
+      background: var(--status-good-bg);
+      color: var(--status-good-text);
+    }
+
+    .status-warn {
+      background: var(--status-warn-bg);
+      color: var(--status-warn-text);
+    }
+
+    .status-danger {
+      background: var(--status-danger-bg);
+      color: var(--status-danger-text);
+    }
+
+    /* Үзүүлэлтүүдийн карт */
+    .metrics-list {
+      display: grid;
+      gap: 0.85rem;
+    }
+
+    .metric-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 0.9rem;
+      background: var(--bg-surface-alt);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+    }
+
+    .metric-name {
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .metric-val {
+      font-weight: 900;
+      font-size: 1.1rem;
+      color: var(--text-primary);
+    }
+
+    /* Нойрны үе шатуудын задаргаа (Хөнгөн, Гүн, REM, Сэрэлт) */
+    .stage-stacked-bar {
+      display: flex;
+      width: 100%;
+      height: 1.35rem;
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--bg-surface-alt);
+      border: 1.5px solid var(--border-color);
+      margin: 0.85rem 0 1.15rem 0;
+    }
+
+    .stage-seg {
+      height: 100%;
+      transition: width 0.35s ease;
+    }
+
+    .seg-light { background: var(--stage-light); }
+    .seg-deep { background: var(--stage-deep); }
+    .seg-rem { background: var(--stage-rem); }
+    .seg-awake { background: var(--stage-awake); }
+
+    .stage-legend {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 10.5rem), 1fr));
+      gap: 0.65rem;
+    }
+
+    .legend-item {
+      padding: 0.65rem 0.75rem;
+      background: var(--bg-surface-alt);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      min-width: 0;
+    }
+
+    .legend-top {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+
+    .dot {
+      width: 0.75rem;
+      height: 0.75rem;
+      border-radius: 999px;
+      flex-shrink: 0;
+      border: 1px solid var(--border-color);
+    }
+
+    .legend-stat {
+      margin-top: 0.25rem;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    /* Чиг хандлагын баганан график */
+    .trend-bars {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(2.6rem, 1fr));
+      gap: 0.6rem;
+      align-items: end;
+      min-height: 11rem;
+      padding: 1rem 0.5rem 0.25rem 0.5rem;
+      border-bottom: 2px solid var(--border-color);
+    }
+
+    .trend-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.35rem;
+      min-width: 0;
+    }
+
+    .trend-score-tag {
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .trend-bar-track {
+      width: 100%;
+      max-width: 2.4rem;
+      height: 7.5rem;
+      background: var(--bg-surface-alt);
+      border: 1px solid var(--border-color);
+      border-radius: 0.45rem;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+    }
+
+    .trend-bar-fill {
+      width: 100%;
+      background: var(--accent-primary);
+      border-radius: 0.35rem 0.35rem 0 0;
+      transition: height 0.35s ease;
+    }
+
+    .trend-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      text-align: center;
+      word-break: break-word;
+    }
+
+    /* ==========================================================================
+       7. ХЭРЭГЛЭГЧИЙН БҮРТГЭЛ БА ЗАСВАРЫН МАЯГТ
+       ========================================================================== */
+    .editor-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 11.5rem), 1fr));
+      gap: 0.9rem;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      min-width: 0;
+    }
+
+    .field-full {
+      grid-column: 1 / -1;
+    }
+
+    .field label {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--text-primary);
+    }
+
+    .field-hint {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .score-mode-box {
+      padding: 0.9rem;
+      background: var(--bg-surface-alt);
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-sm);
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .checkbox-row input[type="checkbox"] {
+      width: 1.25rem;
+      height: 1.25rem;
+      accent-color: var(--accent-primary);
+      flex-shrink: 0;
+    }
+
+    .manual-score-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+      margin-top: 0.75rem;
+    }
+
+    .manual-score-controls input[type="range"] {
+      flex: 1 1 10rem;
+      min-width: 0;
+      accent-color: var(--accent-primary);
+    }
+
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-top: 1.15rem;
+    }
+
+    .live-feedback {
+      margin-top: 0.85rem;
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      font-size: 0.92rem;
+      border: 1.5px solid var(--border-color);
+      background: var(--bg-surface-alt);
+    }
+
+    /* Хадгалсан бичлэгүүдийн жагсаалт */
+    .records-list {
+      display: grid;
+      gap: 0.75rem;
+      margin-top: 0.75rem;
+    }
+
+    .record-item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.85rem 1rem;
+      background: var(--bg-surface-alt);
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-sm);
+    }
+
+    .record-item.active-record {
+      border-color: var(--accent-primary);
+      background: var(--accent-soft);
+    }
+
+    .record-info {
+      min-width: 0;
+    }
+
+    .record-title {
+      font-weight: 800;
+      font-size: 1rem;
+    }
+
+    .record-meta {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .record-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    /* ==========================================================================
+       8. АШИГЛАХ ЗААВАР, YOUTUBE ВИДЕО БА САНАЛ АСУУЛГА
+       ========================================================================== */
+    .guide-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+      gap: 1rem;
+    }
+
+    .step-card {
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1.15rem;
+      min-width: 0;
+    }
+
+    .step-card.highlighted-step {
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 0 2px var(--accent-primary);
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      background: var(--accent-primary);
+      color: var(--accent-on-primary);
+      font-weight: 800;
+      font-size: 0.82rem;
+      margin-bottom: 0.55rem;
+    }
+
+    /* Видео хүрээ */
+    .video-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      margin-bottom: 1rem;
+    }
+
+    .video-wrapper {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: var(--bg-surface-alt);
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      margin-bottom: 1rem;
+    }
+
+    .video-wrapper iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .inpage-player {
+      display: grid;
+      gap: 1rem;
+      padding: 1.25rem;
+      background: var(--bg-surface-alt);
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-md);
+      margin-bottom: 1rem;
+    }
+
+    .chapter-progress-track {
+      width: 100%;
+      height: 0.75rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .chapter-progress-fill {
+      height: 100%;
+      width: 25%;
+      background: var(--accent-primary);
+      transition: width var(--transition-speed);
+    }
+
+    .chapter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .video-fallback-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1rem 1.25rem;
+      background: var(--bg-surface-alt);
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-md);
+    }
+
+    /* Санал асуулга */
+    .survey-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+      gap: 1rem;
+    }
+
+    .survey-result {
+      margin-top: 1.25rem;
+      padding: 1.25rem;
+      background: var(--bg-surface-alt);
+      border: 2px solid var(--accent-primary);
+      border-radius: var(--radius-md);
+    }
+
+    /* ==========================================================================
+       9. ХӨЛ ХЭСЭГ (FOOTER)
+       ========================================================================== */
+    .site-footer {
+      margin-top: 2.5rem;
+      padding: 2rem 0;
+      background: var(--bg-surface);
+      border-top: 2px solid var(--border-color);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .footer-note {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+  </style>
+</head>
+<body>
+  <!-- Үндсэн агуулга руу алгасах холбоос -->
+  <a href="#main-content" class="skip-link">Үндсэн агуулга руу алгасах</a>
+
+  <!-- ДЭЭД ХЭСЭГ БА ХҮРТЭЭМЖИЙН ТОХИРУУЛГА -->
+  <header class="site-header">
+    <div class="container">
+      <div class="header-inner">
+        <!-- "Нойр цаг" өөрийн зохиосон SVG лого -->
+        <a href="#hero-section" class="brand" aria-label="Нойр цаг нүүр хэсэг рүү очих">
+          <svg class="brand-logo" viewBox="0 0 64 64" width="44" height="44" role="img" aria-label="Нойр цаг лого: хавирган сар ба цагийн зүү">
+            <circle cx="32" cy="32" r="28" fill="none" stroke="currentColor" stroke-width="4" />
+            <circle cx="32" cy="8" r="2.2" fill="currentColor" />
+            <circle cx="56" cy="32" r="2.2" fill="currentColor" />
+            <circle cx="32" cy="56" r="2.2" fill="currentColor" />
+            <circle cx="8" cy="32" r="2.2" fill="currentColor" />
+            <path d="M36 16a16 16 0 1 0 12 26.5A13 13 0 0 1 36 16z" fill="currentColor" opacity="0.22" />
+            <path d="M36 16a16 16 0 1 0 12 26.5A13 13 0 0 1 36 16z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" />
+            <polyline points="32,20 32,32 41,37" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span class="brand-text">
+            <span class="brand-title">Нойр цаг</span>
+            <span class="brand-subtitle">Нойрны чанар, үе шат ба сэргээлтийн хөтөч</span>
+          </span>
+        </a>
+
+        <!-- Жижиг дэлгэц дээрх эвхэж/дэлгэх товч -->
+        <button
+          type="button"
+          class="drawer-toggle-btn"
+          id="header-drawer-toggle"
+          aria-expanded="false"
+          aria-controls="header-drawer">
+          Цэс ба Тохиргоо
+        </button>
+      </div>
+
+      <!-- Эвхэгдэж/дэлгэгддэг Цэс ба Хүртээмжийн тохиргоо -->
+      <div id="header-drawer" class="header-drawer">
+        <!-- Үндсэн цэс -->
+        <nav class="main-nav" aria-label="Үндсэн цэс">
+          <a href="#hero-section" class="nav-link">Танилцуулга</a>
+          <a href="#dashboard-section" class="nav-link">Хяналтын самбар</a>
+          <a href="#tracker-section" class="nav-link">Оноо ба бүртгэл</a>
+          <a href="#guide-section" class="nav-link">Ашиглах заавар</a>
+          <a href="#video-section" class="nav-link">Видео хичээл</a>
+          <a href="#survey-section" class="nav-link">Санал асуулга</a>
+        </nav>
+
+        <!-- Дээд хэсгийн өнгөний горим, 100%-200% үсгийн хэмжээ болон хөдөлгөөний удирдлага -->
+        <div class="a11y-toolbar" role="region" aria-label="Харагдац ба үсгийн хэмжээний тохиргоо">
+          <!-- Өнгөний горим: Цагаан / Хар / Өндөр ялгарал -->
+          <div class="control-group" role="group" aria-label="Өнгөний горим сонгох">
+            <span class="control-label">Өнгөний горим:</span>
+            <button type="button" class="pill-btn" data-theme-btn="light" aria-pressed="true">Цагаан</button>
+            <button type="button" class="pill-btn" data-theme-btn="dark" aria-pressed="false">Хар</button>
+            <button type="button" class="pill-btn" data-theme-btn="contrast" aria-pressed="false">Өндөр ялгарал</button>
+          </div>
+
+          <!-- Үсгийн хэмжээ 100%–200% -->
+          <div class="control-group font-control">
+            <label for="font-size-slider" class="control-label">Үсгийн хэмжээ:</label>
+            <button type="button" class="pill-btn" id="font-decrease" aria-label="Үсгийн хэмжээг 5 хувиар багасгах">−</button>
+            <input type="range" id="font-size-slider" class="font-slider" min="100" max="200" step="5" value="100" aria-label="Үсгийн хэмжээг 100-аас 200 хувь хүртэл тохируулах" />
+            <button type="button" class="pill-btn" id="font-increase" aria-label="Үсгийн хэмжээг 5 хувиар томруулах">+</button>
+            <output id="font-size-output" class="font-badge" for="font-size-slider">100%</output>
+          </div>
+
+          <!-- Хөдөлгөөн багасгах -->
+          <div class="control-group">
+            <button type="button" class="pill-btn" id="motion-toggle" aria-pressed="false">Хөдөлгөөн багасгах: Унтраалттай</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ҮНДСЭН АГУУЛГА -->
+  <main id="main-content" tabindex="-1">
+    <!-- 1. ТАНИЛЦУУЛГА НҮҮР ХЭСЭГ (HERO) -->
+    <section id="hero-section" class="hero" aria-labelledby="hero-heading">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <span class="section-eyebrow">Ухаалаг нойрны хөтөч</span>
+            <h1 id="hero-heading" class="hero-title">Нойрны чанараа ойлгож, өглөө бүр сэргэг сэрээрэй</h1>
+            <p class="hero-lead">
+              <strong>Нойр цаг</strong> нь таны унтсан хугацаа, нойрны үе шатуудын тэнцвэр болон бие махбодын сэргээлтийг 0–100 оноогоор энгийн, ойлгомжтой байдлаар харуулдаг хувийн хяналтын самбар юм. Та өөрийн нойрны тэмдэглэлийг хөтөлж, өөрөө оноо өгөх эсвэл үе шатаас автоматаар тооцоолон өдөр, 7 хоног, сараар харьцуулах боломжтой.
+            </p>
+            <div class="hero-actions">
+              <a href="#tracker-section" class="btn btn-primary">Өөрийн нойроо бүртгэх</a>
+              <a href="#dashboard-section" class="btn btn-secondary">Хяналтын самбар үзэх</a>
+              <a href="#guide-section" class="btn btn-secondary">Ашиглах заавар</a>
+            </div>
+
+            <div class="hero-highlights">
+              <div class="highlight-box">
+                <h2 class="highlight-title">0–100 Онооны Үнэлгээ</h2>
+                <p class="highlight-text">Унтсан цаг, гүн болон REM нойрны харьцаагаар шөнийн чанарыг нэг дор дүгнэнэ.</p>
+              </div>
+              <div class="highlight-box">
+                <h2 class="highlight-title">Өөрөө Удирдах Эрх</h2>
+                <p class="highlight-text">Бүх өгөгдөл таны төхөөрөмж дээр хадгалагдах ба хүссэн үедээ нэмж, засаж, шинэчилнэ.</p>
+              </div>
+            </div>
+          </div>
+
+          <aside class="hero-visual" aria-label="Нойр цаг платформын үндсэн боломжууд">
+            <h2 style="margin-top:0; font-size:1.3rem; font-weight:800;">Нойр цаг юу хийж чадах вэ?</h2>
+            <p style="margin:0.35rem 0 0 0; color:var(--text-secondary); font-size:0.95rem;">
+              Нойрны зуршлаа тогтвортой сайжруулахад шаардлагатай дөрвөн үндсэн хэрэгслийг нэг дор нэгтгэсэн:
+            </p>
+            <ul class="feature-list">
+              <li class="feature-item">
+                <span class="feature-badge" aria-hidden="true">1</span>
+                <div>
+                  <strong>Нойрны үе шат ба сэргээлтийн задаргаа</strong>
+                  <div style="font-size:0.88rem; color:var(--text-secondary);">Хөнгөн нойр, Гүн нойр, REM нойр болон Сэрэлтийн минутыг хувиар нь харьцуулна.</div>
+                </div>
+              </li>
+              <li class="feature-item">
+                <span class="feature-badge" aria-hidden="true">2</span>
+                <div>
+                  <strong>Гараар оноо өгөх ба автоматаар бодох горим</strong>
+                  <div style="font-size:0.88rem; color:var(--text-secondary);">Өөрийн мэдрэмжээр 0–100 оноо өгөх эсвэл үе шатны томьёогоор бодуулах сонголттой.</div>
+                </div>
+              </li>
+              <li class="feature-item">
+                <span class="feature-badge" aria-hidden="true">3</span>
+                <div>
+                  <strong>Өдөр, 7 хоног, Сарын чиг хандлага</strong>
+                  <div style="font-size:0.88rem; color:var(--text-secondary);">Хугацааны шүүлтүүрээр шилжиж, нойрны хэмнэл хэрхэн өөрчлөгдөж буйг хянана.</div>
+                </div>
+              </li>
+              <li class="feature-item">
+                <span class="feature-badge" aria-hidden="true">4</span>
+                <div>
+                  <strong>Хувийн зөвлөмж ба видео заавар</strong>
+                  <div style="font-size:0.88rem; color:var(--text-secondary);">Богино судалгаа бөглөн өөрт тохирсон нойрны зөвлөгөө болон видео хичээл үзнэ.</div>
+                </div>
+              </li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ХЯНАЛТЫН САМБАР (ОНОО, ҮЕ ШАТ, СЭРГЭЭЛТ, ХУГАЦААНЫ ШИЛЖИЛТ) -->
+    <section id="dashboard-section" class="section" aria-labelledby="dashboard-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Шинжилгээний самбар</span>
+          <h2 id="dashboard-heading" class="section-title">Оноо, үе шат ба сэргээлтийн үзүүлэлт</h2>
+          <p class="section-desc">
+            Доорх хугацааны сонголтоор шилжиж, тухайн шөнө, сүүлийн 7 хоног эсвэл бүтэн сарын дундаж үзүүлэлтийг харна уу.
+          </p>
+        </div>
+
+        <!-- Хугацааны шилжилт ба бичлэг сонгогч -->
+        <div class="period-bar">
+          <div class="tab-group" role="group" aria-label="Хугацааны харагдац сонгох">
+            <button type="button" class="pill-btn" data-period="night" aria-pressed="true">Өнөөдөр / Шөнө</button>
+            <button type="button" class="pill-btn" data-period="week" aria-pressed="false">7 хоног</button>
+            <button type="button" class="pill-btn" data-period="month" aria-pressed="false">Сар</button>
+          </div>
+
+          <div class="record-selector-wrap">
+            <label for="active-record-select" class="control-label">Сонгосон шөнө:</label>
+            <select id="active-record-select" aria-label="Хяналтын самбарт харах шөнийн бичлэг сонгох"></select>
+          </div>
+        </div>
+
+        <!-- Гол 3 карт: 0-100 Оноо, Нийт хугацаа ба Сэргээлт, Үе шатын задаргаа -->
+        <div class="dashboard-grid">
+          <!-- Карт 1: 0–100 Оноо -->
+          <article class="card score-card" aria-labelledby="score-card-title">
+            <h3 id="score-card-title" style="margin:0; font-size:1.15rem; font-weight:800;">Нойрны нийт оноо</h3>
+            <p id="view-subtitle" style="margin:0.25rem 0 0 0; font-size:0.88rem; color:var(--text-muted);">Сонгосон шөнийн үнэлгээ</p>
+
+            <div class="score-ring-wrap">
+              <svg class="score-ring-svg" viewBox="0 0 140 140" role="img" aria-label="Нойрны онооны цагираг график">
+                <circle class="score-ring-bg" cx="70" cy="70" r="56"></circle>
+                <circle id="score-ring-progress" class="score-ring-fill" cx="70" cy="70" r="56" stroke-dasharray="351.86" stroke-dashoffset="70"></circle>
+              </svg>
+              <div class="score-center">
+                <span id="dash-score" class="score-value">84</span>
+                <span class="score-max">100 онооноос</span>
+              </div>
+            </div>
+
+            <span id="dash-status-badge" class="status-pill status-good">Сайн сэргээлттэй</span>
+            <p id="dash-score-source" style="margin:0.65rem 0 0 0; font-size:0.84rem; color:var(--text-secondary);">
+              Тооцооллын горим: Үе шатаас автоматаар
+            </p>
+          </article>
+
+          <!-- Карт 2: Хугацаа ба Сэргээлт -->
+          <article class="card" aria-labelledby="recovery-card-title">
+            <h3 id="recovery-card-title" style="margin:0 0 0.85rem 0; font-size:1.15rem; font-weight:800;">Сэргээлт ба нойрны хэмнэл</h3>
+            <div class="metrics-list">
+              <div class="metric-row">
+                <span class="metric-name">Нийт унтсан хугацаа</span>
+                <span id="dash-total-duration" class="metric-val">7 цаг 40 мин</span>
+              </div>
+              <div class="metric-row">
+                <span class="metric-name">Бие махбодын сэргээлт</span>
+                <span id="dash-recovery" class="metric-val">86%</span>
+              </div>
+              <div class="metric-row">
+                <span class="metric-name">Нойрны үр ашиг</span>
+                <span id="dash-efficiency" class="metric-val">95%</span>
+              </div>
+              <div class="metric-row">
+                <span class="metric-name">Унтсан ба сэрсэн цаг</span>
+                <span id="dash-window" class="metric-val">23:15 – 07:15</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Карт 3: Нойрны үе шатуудын задаргаа -->
+          <article class="card" aria-labelledby="stages-card-title">
+            <h3 id="stages-card-title" style="margin:0; font-size:1.15rem; font-weight:800;">Нойрны үе шатуудын задаргаа</h3>
+            <p style="margin:0.25rem 0 0 0; font-size:0.88rem; color:var(--text-secondary);">
+              Шөнийн турш үргэлжилсэн үе шатуудын минут ба эзлэх хувь
+            </p>
+
+            <!-- Давхарласан хувийн зураас -->
+            <div class="stage-stacked-bar" role="img" aria-label="Хөнгөн нойр, Гүн нойр, REM нойр болон Сэрэлтийн харьцаа">
+              <div id="bar-light" class="stage-seg seg-light" style="width: 52%;"></div>
+              <div id="bar-deep" class="stage-seg seg-deep" style="width: 22%;"></div>
+              <div id="bar-rem" class="stage-seg seg-rem" style="width: 21%;"></div>
+              <div id="bar-awake" class="stage-seg seg-awake" style="width: 5%;"></div>
+            </div>
+
+            <div class="stage-legend">
+              <div class="legend-item">
+                <div class="legend-top"><span class="dot seg-light"></span><span>Хөнгөн нойр</span></div>
+                <div id="stat-light" class="legend-stat">250 мин (52%)</div>
+              </div>
+              <div class="legend-item">
+                <div class="legend-top"><span class="dot seg-deep"></span><span>Гүн нойр</span></div>
+                <div id="stat-deep" class="legend-stat">105 мин (22%)</div>
+              </div>
+              <div class="legend-item">
+                <div class="legend-top"><span class="dot seg-rem"></span><span>REM нойр</span></div>
+                <div id="stat-rem" class="legend-stat">105 мин (21%)</div>
+              </div>
+              <div class="legend-item">
+                <div class="legend-top"><span class="dot seg-awake"></span><span>Сэрэлт</span></div>
+                <div id="stat-awake" class="legend-stat">20 мин (5%)</div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Чиг хандлагын график -->
+        <article class="card" aria-labelledby="trend-card-title">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.5rem;">
+            <h3 id="trend-card-title" style="margin:0; font-size:1.15rem; font-weight:800;">Онооны чиг хандлага</h3>
+            <span id="trend-caption" style="font-size:0.88rem; color:var(--text-secondary);">Хадгалсан шөнүүдийн харьцуулалт (0–100 оноо)</span>
+          </div>
+          <div id="trend-chart" class="trend-bars" role="img" aria-label="Нойрны онооны баганан график"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. ХЭРЭГЛЭГЧ ӨӨРӨӨ ОНОО ӨГЧ, ХӨТӨЛЖ, ЗАСАХ ХЭСЭГ -->
+    <section id="tracker-section" class="section" aria-labelledby="tracker-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Хувийн хөтлөлт</span>
+          <h2 id="tracker-heading" class="section-title">Нойрны мэдээлэл ба оноо оруулах, засах</h2>
+          <p class="section-desc">
+            Өөрийн шөнийн мэдээллийг оруулж, оноогоо өөрөө өгөх эсвэл үе шатнаас автоматаар бодуулан хадгална уу. Бүх өгөгдөл таны хөтөч дээр хадгалагдана.
+          </p>
+        </div>
+
+        <div class="editor-grid">
+          <!-- Оруулах / Засах маягт -->
+          <form id="sleep-form" class="card" novalidate>
+            <h3 id="form-mode-title" style="margin:0 0 1rem 0; font-size:1.2rem; font-weight:800;">Шинэ шөнийн бичлэг нэмэх</h3>
+            <input type="hidden" id="edit-record-id" value="" />
+
+            <div class="form-grid">
+              <div class="field field-full">
+                <label for="input-label">Огноо эсвэл шөнийн нэр</label>
+                <input type="text" id="input-label" placeholder="Жишээ нь: Өнөөдөр, 2026-12-08" required />
+              </div>
+
+              <div class="field">
+                <label for="input-bedtime">Унтсан цаг</label>
+                <input type="time" id="input-bedtime" value="23:15" required />
+              </div>
+
+              <div class="field">
+                <label for="input-waketime">Сэрсэн цаг</label>
+                <input type="time" id="input-waketime" value="07:05" required />
+              </div>
+
+              <div class="field">
+                <label for="input-light">Хөнгөн нойр (мин)</label>
+                <input type="number" id="input-light" min="0" max="900" value="240" required />
+              </div>
+
+              <div class="field">
+                <label for="input-deep">Гүн нойр (мин)</label>
+                <input type="number" id="input-deep" min="0" max="600" value="105" required />
+              </div>
+
+              <div class="field">
+                <label for="input-rem">REM нойр (мин)</label>
+                <input type="number" id="input-rem" min="0" max="600" value="100" required />
+              </div>
+
+              <div class="field">
+                <label for="input-awake">Сэрэлт (мин)</label>
+                <input type="number" id="input-awake" min="0" max="480" value="20" required />
+              </div>
+
+              <!-- Оноо өгөх горим -->
+              <div class="field field-full score-mode-box">
+                <label class="checkbox-row" for="auto-score-checkbox">
+                  <input type="checkbox" id="auto-score-checkbox" checked />
+                  <span>Үе шатаас автоматаар оноо бодох</span>
+                </label>
+                <span class="field-hint">Хэрэв та өөрөө оноо өгөхийг хүсвэл дээрх чагтыг авч 0–100 хооронд тааруулна уу.</span>
+
+                <div class="manual-score-controls">
+                  <label for="manual-score-slider" class="control-label">Миний өгөх оноо:</label>
+                  <input type="range" id="manual-score-slider" min="0" max="100" step="1" value="84" disabled aria-label="Өөрийн өгөх нойрны оноо 0-ээс 100" />
+                  <input type="number" id="manual-score-number" min="0" max="100" value="84" style="width:5.2rem;" disabled aria-label="Өөрийн өгөх нойрны онооны тоо" />
+                </div>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" id="save-record-btn">Бичлэг хадгалах</button>
+              <button type="button" class="btn btn-secondary" id="cancel-edit-btn" hidden>Засвар цуцлах</button>
+            </div>
+
+            <div id="form-status-msg" class="live-feedback" role="status" aria-live="polite">
+              Мэдээллээ оруулаад «Бичлэг хадгалах» товчийг дарна уу.
+            </div>
+          </form>
+
+          <!-- Хадгалсан бичлэгүүдийн жагсаалт -->
+          <div class="card">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.5rem;">
+              <h3 style="margin:0; font-size:1.2rem; font-weight:800;">Хадгалсан нойрны тэмдэглэл</h3>
+              <button type="button" class="btn btn-secondary" id="reset-demo-btn" style="min-height:2.4rem; padding:0.4rem 0.85rem; font-size:0.85rem;">
+                Жишээ өгөгдөл сэргээх
+              </button>
+            </div>
+            <p style="margin:0.35rem 0 0.75rem 0; font-size:0.9rem; color:var(--text-secondary);">
+              Аль ч бичлэгийг сонгож хяналтын самбарт харах, засах эсвэл устгах боломжтой.
+            </p>
+            <div id="records-list" class="records-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. АШИГЛАХ ЗААВАР -->
+    <section id="guide-section" class="section" aria-labelledby="guide-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Алхам алхмаар</span>
+          <h2 id="guide-heading" class="section-title">Нойр цаг аппыг ашиглах заавар</h2>
+          <p class="section-desc">
+            Бүх алхмыг зэрэг унших эсвэл доорх товчоор алхам тус бүрээр шилжин танилцана уу.
+          </p>
+        </div>
+
+        <div class="guide-controls" role="group" aria-label="Зааврын харагдац сонгох">
+          <button type="button" class="pill-btn" id="guide-mode-all" aria-pressed="true">Бүх алхмыг харах</button>
+          <button type="button" class="pill-btn" id="guide-mode-step" aria-pressed="false">Алхам алхмаар шилжих</button>
+          <button type="button" class="pill-btn" id="guide-prev-btn" hidden>← Өмнөх алхам</button>
+          <button type="button" class="pill-btn" id="guide-next-btn" hidden>Дараагийн алхам →</button>
+        </div>
+
+        <div id="steps-container" class="steps-grid">
+          <article class="step-card" data-step="1">
+            <span class="step-num">Алхам 1</span>
+            <h3 style="margin:0 0 0.4rem 0; font-size:1.08rem;">Харагдац ба үсгийн хэмжээгээ тохируулна</h3>
+            <p style="margin:0; font-size:0.93rem; color:var(--text-secondary);">
+              Дээд самбараас Цагаан, Хар эсвэл Өндөр ялгарлын горимыг сонгож, үсгийн хэмжээг 100%–200% хооронд өөрт эвтэйхэн болгож тааруулна.
+            </p>
+          </article>
+
+          <article class="step-card" data-step="2">
+            <span class="step-num">Алхам 2</span>
+            <h3 style="margin:0 0 0.4rem 0; font-size:1.08rem;">Өнгөрсөн шөнийн мэдээллээ оруулна</h3>
+            <p style="margin:0; font-size:0.93rem; color:var(--text-secondary);">
+              «Оноо ба бүртгэл» хэсэгт унтсан, сэрсэн цаг болон Хөнгөн нойр, Гүн нойр, REM нойр, Сэрэлтийн минутаа бичнэ.
+            </p>
+          </article>
+
+          <article class="step-card" data-step="3">
+            <span class="step-num">Алхам 3</span>
+            <h3 style="margin:0 0 0.4rem 0; font-size:1.08rem;">Оноо өгөх аргыг сонгоно</h3>
+            <p style="margin:0; font-size:0.93rem; color:var(--text-secondary);">
+              Үе шатуудаас автоматаар 0–100 оноо бодуулах эсвэл өөрийн өглөөний сэргэг мэдрэмжээр гараар оноо тавьж хадгална.
+            </p>
+          </article>
+
+          <article class="step-card" data-step="4">
+            <span class="step-num">Алхам 4</span>
+            <h3 style="margin:0 0 0.4rem 0; font-size:1.08rem;">Өдөр, 7 хоног, Сараар дүгнэнэ</h3>
+            <p style="margin:0; font-size:0.93rem; color:var(--text-secondary);">
+              Хяналтын самбарын хугацааны товчнуудаар шилжиж, сэргээлтийн хувь болон үе шатуудын тэнцвэрээ тогтмол хянана.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. YOUTUBE ВИДЕО ТАНИЛЦУУЛГА -->
+    <section id="video-section" class="section" aria-labelledby="video-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Видео тайлбар</span>
+          <h2 id="video-heading" class="section-title">Чанартай нойр ба сэргээлтийн тухай видео</h2>
+          <p class="section-desc">
+            Нойрны үе шатууд бие махбод болон тархины амралтад хэрхэн нөлөөлдөг талаарх товч видеог доороос үзнэ үү.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="video-toolbar" role="group" aria-label="Видео тоглуулах горим сонгох">
+            <div class="tab-group">
+              <button type="button" class="pill-btn" id="mode-yt-std" aria-pressed="true">YouTube тоглуулагч</button>
+              <button type="button" class="pill-btn" id="mode-yt-nocookie" aria-pressed="false">Нууцлалттай YouTube</button>
+              <button type="button" class="pill-btn" id="mode-inpage-guide" aria-pressed="false">Сайт доторх хөтөч тоглуулагч</button>
+            </div>
+            <span id="video-status-label" style="font-size:0.86rem; font-weight:700; color:var(--text-secondary);">
+              Горим: YouTube шууд тоглуулагч
+            </span>
+          </div>
+
+          <!-- Гадаад YouTube 16:9 тоглуулагч -->
+          <div id="yt-embed-container" class="video-wrapper">
+            <iframe
+              id="yt-player-frame"
+              src="https://www.youtube.com/embed/Amkg1cdDCpM?rel=0&modestbranding=1&playsinline=1"
+              title="Нойрны чанар ба эрүүл нойрны зуршлын тухай видео"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+            </iframe>
+          </div>
+
+          <!-- Сүлжээ эсвэл хөтөч YouTube iframe хаасан үед ч сайт дотор бүрэн ажиллах хөтөч тоглуулагч -->
+          <div id="inpage-player-panel" class="inpage-player" hidden role="region" aria-label="Сайт доторх нойрны тайлбар тоглуулагч">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem;">
+              <div>
+                <span class="section-eyebrow" id="chapter-badge">Бүлэг 1 / 4</span>
+                <h3 id="chapter-title" style="margin:0.2rem 0 0 0; font-size:1.2rem; font-weight:800;">Нойрны мөчлөг ба сэргээлт</h3>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+                <button type="button" class="btn btn-primary" id="chapter-play-btn">Тайлбарыг унших / Эхлүүлэх</button>
+                <button type="button" class="btn btn-secondary" id="chapter-stop-btn">Зогсоох</button>
+                <button type="button" class="btn btn-secondary" id="chapter-next-btn">Дараагийн бүлэг →</button>
+              </div>
+            </div>
+
+            <div class="chapter-progress-track" aria-hidden="true">
+              <div id="chapter-progress-fill" class="chapter-progress-fill"></div>
+            </div>
+
+            <p id="chapter-body" style="margin:0; font-size:0.98rem; color:var(--text-primary); line-height:1.65;">
+              Хүн шөнийн нойрны явцад Хөнгөн нойр, Гүн нойр болон REM нойрны мөчлөгөөр дамжин өнгөрдөг. Эдгээр үе шат тэнцвэртэй байснаар тархи болон бие махбод бүрэн сэргэж, маргаашийн төвлөрөл сайжирдаг.
+            </p>
+
+            <div class="chapter-pills" role="group" aria-label="Бүлэг сонгох">
+              <button type="button" class="pill-btn" data-chapter-idx="0" aria-pressed="true">1. Нойрны мөчлөг</button>
+              <button type="button" class="pill-btn" data-chapter-idx="1" aria-pressed="false">2. Гүн нойр</button>
+              <button type="button" class="pill-btn" data-chapter-idx="2" aria-pressed="false">3. REM нойр</button>
+              <button type="button" class="pill-btn" data-chapter-idx="3" aria-pressed="false">4. Өглөөний сэргэлт</button>
+            </div>
+          </div>
+
+          <div class="video-fallback-box">
+            <p style="margin:0; font-size:0.94rem; color:var(--text-secondary); max-width:46rem;">
+              <strong>Сайт дотор тоглуулах зөвлөмж:</strong> Хэрэв дээрх YouTube цонх таны хөтөч эсвэл сүлжээнд хаагдсан бол <strong>«Сайт доторх хөтөч тоглуулагч»</strong> товчийг дарж вэбсайтаас гаралгүйгээр бүлэг бүрээр нь үзэж, сонсох боломжтой. Мөн хүсвэл YouTube дээр шинэ цонхоор нээж болно.
+            </p>
+            <a href="https://youtu.be/Amkg1cdDCpM?si=-Qy4eKwCqKGizuao" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+              YouTube дээр нээх
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. САНАЛ АСУУЛГА (ЖИЖИГ СУДАЛГАА) -->
+    <section id="survey-section" class="section" aria-labelledby="survey-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Хувийн зөвлөмж</span>
+          <h2 id="survey-heading" class="section-title">Нойрны зуршлын богино санал асуулга</h2>
+          <p class="section-desc">
+            Дөрвөн асуултад хариулснаар таны одоогийн хэв маягт тохирсон хураангуй дүгнэлт болон зөвлөмжийг гаргаж өгнө.
+          </p>
+        </div>
+
+        <form id="survey-form" class="card">
+          <div class="survey-grid">
+            <div class="field">
+              <label for="survey-bedtime">1. Та ихэвчлэн хэдэн цагт унтдаг вэ?</label>
+              <select id="survey-bedtime">
+                <option value="early">22:30-аас өмнө (Эрт унтдаг)</option>
+                <option value="regular" selected>22:30 – 00:00 хооронд (Тогтмол)</option>
+                <option value="late">00:00-аас хойш (Орой унтдаг)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="survey-morning">2. Өглөө сэрэхэд танд ямар мэдрэмж төрдөг вэ?</label>
+              <select id="survey-morning">
+                <option value="fresh">Сэргэг, эрч хүчтэй</option>
+                <option value="moderate" selected>Дунд зэрэг, бага зэрэг нозоорсон</option>
+                <option value="tired">Ядарсан, нойр дутуу мэт</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="survey-barrier">3. Нойронд тань хамгийн их саад болдог зүйл юу вэ?</label>
+              <select id="survey-barrier">
+                <option value="screen" selected>Унтахын өмнө дэлгэц ширтэх</option>
+                <option value="stress">Ажлын ачаалал, бодол санаа</option>
+                <option value="schedule">Унтах цаг тогтворгүй байх</option>
+                <option value="awake">Шөнө дунд олон сэрэх</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="survey-goal">4. Нойр цаг аппаас юу хүлээж байна вэ?</label>
+              <select id="survey-goal">
+                <option value="consistency" selected>Тогтмол цагт унтаж хэвших</option>
+                <option value="deep">Гүн нойр ба сэргээлтээ нэмэгдүүлэх</option>
+                <option value="track">Өдөр тутмын оноогоо хөтөлж харьцуулах</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Санал асуулга илгээж зөвлөмж авах</button>
+          </div>
+
+          <div id="survey-result-box" class="survey-result" role="status" aria-live="polite" hidden></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ХӨЛ ХЭСЭГ -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-note">
+        <strong>Нойр цаг</strong> — Таны нойрны чанар, үе шат ба сэргээлтийг хянах хувийн цахим туслах.
+      </p>
+      <p class="footer-note">
+        Бүх тэмдэглэл таны төхөөрөмжийн санах ойд аюулгүй хадгалагдана.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ========================================================================
+         6. ВИДЕО ТОГЛУУЛАГЧ ГОРИМ БА САЙТ ДОТОРХ ХӨТӨЧ ТОГЛУУЛАГЧ
+         ======================================================================== */
+      const VIDEO_ID = "Amkg1cdDCpM";
+      const modeYtStdBtn = document.getElementById("mode-yt-std");
+      const modeYtNoCookieBtn = document.getElementById("mode-yt-nocookie");
+      const modeInpageBtn = document.getElementById("mode-inpage-guide");
+      const videoStatusLabel = document.getElementById("video-status-label");
+      const ytEmbedContainer = document.getElementById("yt-embed-container");
+      const ytPlayerFrame = document.getElementById("yt-player-frame");
+      const inpagePlayerPanel = document.getElementById("inpage-player-panel");
+
+      const GUIDE_CHAPTERS = [
+        {
+          title: "1. Нойрны мөчлөг ба сэргээлт",
+          body: "Хүн шөнийн нойрны явцад Хөнгөн нойр, Гүн нойр болон REM нойрны мөчлөгөөр дамжин өнгөрдөг. Эдгээр үе шат тэнцвэртэй байснаар тархи болон бие махбод бүрэн сэргэж, маргаашийн төвлөрөл сайжирдаг."
+        },
+        {
+          title: "2. Гүн нойрны ач холбогдол",
+          body: "Гүн нойрны үед булчин эд эсийн нөхөн төлжилт, дархлааны дэмжлэг идэвхтэй явагддаг. Унтах цагийг тогтвортой барих ба унтахаас өмнө хэт хүнд хоол, дэлгэцээс зайлсхийх нь гүн нойрыг дэмжинэ."
+        },
+        {
+          title: "3. REM нойр ба оюун санааны тэнцвэр",
+          body: "REM нойр нь зүүдний идэвхтэй үе бөгөөд ой тогтоолт, сэтгэл хөдлөлийн тэнцвэр болон суралцах чадварыг бэхжүүлдэг. Өглөөний сүүлийн мөчлөгүүдэд REM нойр илүү удаан үргэлжилдэг."
+        },
+        {
+          title: "4. Өглөөний сэргэлт ба Нойр цаг оноо",
+          body: "Сэрсний дараа байгалийн гэрэлд гарах болон өдөр тутмын мэдээллээ Нойр цаг самбарт бүртгэх нь долоо хоног, сарын чиг хандлагыг тодорхой харж, 0–100 оноогоо тогтвортой өсгөхөд тусална."
+        }
+      ];
+
+      let currentChapterIdx = 0;
+      let autoAdvanceTimer = null;
+
+      function stopSpeechAndTimer() {
+        if (autoAdvanceTimer) {
+          clearInterval(autoAdvanceTimer);
+          autoAdvanceTimer = null;
+        }
+        try {
+          if ("speechSynthesis" in window) {
+            window.speechSynthesis.cancel();
+          }
+        } catch (e) {}
+      }
+
+      function setVideoMode(mode) {
+        stopSpeechAndTimer();
+        modeYtStdBtn.setAttribute("aria-pressed", String(mode === "std"));
+        modeYtNoCookieBtn.setAttribute("aria-pressed", String(mode === "nocookie"));
+        modeInpageBtn.setAttribute("aria-pressed", String(mode === "inpage"));
+
+        if (mode === "inpage") {
+          ytEmbedContainer.hidden = true;
+          inpagePlayerPanel.hidden = false;
+          videoStatusLabel.textContent = "Горим: Сайт доторх хөтөч тоглуулагч";
+          renderChapter(currentChapterIdx);
+          return;
+        }
+
+        inpagePlayerPanel.hidden = true;
+        ytEmbedContainer.hidden = false;
+        const host = mode === "nocookie"
+          ? "https://www.youtube-nocookie.com/embed/"
+          : "https://www.youtube.com/embed/";
+        ytPlayerFrame.src = host + VIDEO_ID + "?rel=0&modestbranding=1&playsinline=1";
+        videoStatusLabel.textContent = mode === "nocookie"
+          ? "Горим: Нууцлалттай YouTube тоглуулагч"
+          : "Горим: YouTube шууд тоглуулагч";
+      }
+
+      function renderChapter(idx) {
+        currentChapterIdx = ((idx % GUIDE_CHAPTERS.length) + GUIDE_CHAPTERS.length) % GUIDE_CHAPTERS.length;
+        const ch = GUIDE_CHAPTERS[currentChapterIdx];
+        document.getElementById("chapter-badge").textContent = "Бүлэг " + (currentChapterIdx + 1) + " / " + GUIDE_CHAPTERS.length;
+        document.getElementById("chapter-title").textContent = ch.title;
+        document.getElementById("chapter-body").textContent = ch.body;
+        document.getElementById("chapter-progress-fill").style.width =
+          (((currentChapterIdx + 1) / GUIDE_CHAPTERS.length) * 100) + "%";
+
+        document.querySelectorAll("[data-chapter-idx]").forEach((btn) => {
+          btn.setAttribute("aria-pressed", String(Number(btn.getAttribute("data-chapter-idx")) === currentChapterIdx));
+        });
+      }
+
+      modeYtStdBtn.addEventListener("click", () => setVideoMode("std"));
+      modeYtNoCookieBtn.addEventListener("click", () => setVideoMode("nocookie"));
+      modeInpageBtn.addEventListener("click", () => setVideoMode("inpage"));
+
+      document.querySelectorAll("[data-chapter-idx]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          stopSpeechAndTimer();
+          renderChapter(Number(btn.getAttribute("data-chapter-idx")));
+        });
+      });
+
+      document.getElementById("chapter-next-btn").addEventListener("click", () => {
+        stopSpeechAndTimer();
+        renderChapter(currentChapterIdx + 1);
+      });
+
+      document.getElementById("chapter-stop-btn").addEventListener("click", () => {
+        stopSpeechAndTimer();
+      });
+
+      document.getElementById("chapter-play-btn").addEventListener("click", () => {
+        stopSpeechAndTimer();
+        const ch = GUIDE_CHAPTERS[currentChapterIdx];
+        try {
+          if ("speechSynthesis" in window && typeof SpeechSynthesisUtterance !== "undefined") {
+            const utter = new SpeechSynthesisUtterance(ch.title + ". " + ch.body);
+            utter.lang = "mn-MN";
+            window.speechSynthesis.speak(utter);
+          }
+        } catch (e) {}
+
+        // Хэрэв дууны синтез ажиллахгүй бол бүлгүүдийг автоматаар шилжүүлж сайт дотор тоглуулна
+        autoAdvanceTimer = setInterval(() => {
+          if (currentChapterIdx < GUIDE_CHAPTERS.length - 1) {
+            renderChapter(currentChapterIdx + 1);
+          } else {
+            stopSpeechAndTimer();
+          }
+        }, 7000);
+      });
+
+      /* ========================================================================
+         7. АШИГЛАХ ЗААВРЫН АЛХАМ ШИЛЖИЛТ
+         ======================================================================== */
+      const STORAGE_KEYS = {
+        records: "noir_tsag_records_v1",
+        theme: "noir_tsag_theme_v1",
+        fontScale: "noir_tsag_font_v1",
+        motion: "noir_tsag_motion_v1"
+      };
+
+      const DEFAULT_RECORDS = [
+        {
+          id: "rec-1",
+          label: "Өнөөдөр (2026-12-08)",
+          bedtime: "23:10",
+          waketime: "07:05",
+          light: 245,
+          deep: 110,
+          rem: 105,
+          awake: 15,
+          autoScore: true,
+          manualScore: 88
+        },
+        {
+          id: "rec-2",
+          label: "Өчигдөр (2026-12-07)",
+          bedtime: "23:45",
+          waketime: "07:10",
+          light: 235,
+          deep: 90,
+          rem: 95,
+          awake: 25,
+          autoScore: true,
+          manualScore: 79
+        },
+        {
+          id: "rec-3",
+          label: "2026-12-06",
+          bedtime: "22:50",
+          waketime: "06:50",
+          light: 255,
+          deep: 115,
+          rem: 95,
+          awake: 15,
+          autoScore: false,
+          manualScore: 91
+        },
+        {
+          id: "rec-4",
+          label: "2026-12-05",
+          bedtime: "00:30",
+          waketime: "07:00",
+          light: 215,
+          deep: 70,
+          rem: 75,
+          awake: 30,
+          autoScore: true,
+          manualScore: 66
+        },
+        {
+          id: "rec-5",
+          label: "2026-12-04",
+          bedtime: "23:00",
+          waketime: "06:45",
+          light: 240,
+          deep: 105,
+          rem: 100,
+          awake: 20,
+          autoScore: true,
+          manualScore: 85
+        },
+        {
+          id: "rec-6",
+          label: "2026-12-03",
+          bedtime: "23:20",
+          waketime: "07:00",
+          light: 230,
+          deep: 95,
+          rem: 95,
+          awake: 20,
+          autoScore: true,
+          manualScore: 82
+        },
+        {
+          id: "rec-7",
+          label: "2026-12-02",
+          bedtime: "22:45",
+          waketime: "06:40",
+          light: 250,
+          deep: 112,
+          rem: 98,
+          awake: 15,
+          autoScore: true,
+          manualScore: 89
+        }
+      ];
+
+      let records = loadRecords();
+      let selectedRecordId = records[0] ? records[0].id : null;
+      let currentPeriod = "night"; // "night" | "week" | "month"
+      let guideStepMode = false;
+      let activeGuideStep = 1;
+
+      /* ========================================================================
+         2. ТУСЛАХ ТООЦООЛЛЫН ФУНКЦҮҮД
+         ======================================================================== */
+      function loadRecords() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEYS.records);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed) && parsed.length > 0) {
+              return parsed;
+            }
+          }
+        } catch (e) {
+          // Санах ой унших алдаа гарвал анхдагч өгөгдөл рүү шилжинэ
+        }
+        return JSON.parse(JSON.stringify(DEFAULT_RECORDS));
+      }
+
+      function saveRecords() {
+        try {
+          localStorage.setItem(STORAGE_KEYS.records, JSON.stringify(records));
+        } catch (e) {
+          // Хадгалах боломжгүй үед алдаа гаргахгүй
+        }
+      }
+
+      function clamp(num, min, max) {
+        return Math.min(Math.max(num, min), max);
+      }
+
+      // Үе шатуудаас 0–100 оноо автоматаар тооцоолох томьёо
+      function calculateSleepScore(rec) {
+        if (!rec.autoScore) {
+          return clamp(Math.round(Number(rec.manualScore) || 0), 0, 100);
+        }
+        const asleepMins = rec.light + rec.deep + rec.rem;
+        const totalInBed = asleepMins + rec.awake;
+        if (totalInBed <= 0) return 0;
+
+        // 1. Нийт унтсан хугацааны оноо (450 мин = 7.5 цаг бол дээд оноо 45)
+        const durationPoints = clamp((asleepMins / 450) * 45, 0, 45);
+        // 2. Гүн болон REM нойрны чанарын оноо (нийт унтсан хугацааны 42%-иас дээш бол дээд оноо 35)
+        const restorativeRatio = asleepMins > 0 ? (rec.deep + rec.rem) / asleepMins : 0;
+        const stagePoints = clamp((restorativeRatio / 0.42) * 35, 0, 35);
+        // 3. Нойрны үр ашиг буюу сэрэлт бага байх оноо (дээд оноо 20)
+        const efficiencyRatio = asleepMins / totalInBed;
+        const efficiencyPoints = clamp(((efficiencyRatio - 0.7) / 0.27) * 20, 0, 20);
+
+        return clamp(Math.round(durationPoints + stagePoints + efficiencyPoints), 0, 100);
+      }
+
+      function calculateRecovery(rec) {
+        const asleepMins = rec.light + rec.deep + rec.rem;
+        if (asleepMins <= 0) return 0;
+        const deepShare = rec.deep / asleepMins;
+        const remShare = rec.rem / asleepMins;
+        const base = ((deepShare / 0.22) * 50) + ((remShare / 0.22) * 50);
+        return clamp(Math.round(base), 30, 100);
+      }
+
+      function formatMinutes(totalMins) {
+        const mins = Math.max(0, Math.round(totalMins));
+        const h = Math.floor(mins / 60);
+        const m = mins % 60;
+        return h + " цаг " + m + " мин";
+      }
+
+      function getScoreStatus(score) {
+        if (score >= 80) {
+          return { text: "Сайн сэргээлттэй", cls: "status-good" };
+        }
+        if (score >= 65) {
+          return { text: "Дунд зэргийн сэргээлт", cls: "status-warn" };
+        }
+        return { text: "Амралт нэмэх шаардлагатай", cls: "status-danger" };
+      }
+
+      /* ========================================================================
+         3. ХҮРТЭЭМЖ БА ӨНГӨ/ФОНТ ТОХИРУУЛГЫН ЛОГИК
+         ======================================================================== */
+      const themeButtons = document.querySelectorAll("[data-theme-btn]");
+      const fontSlider = document.getElementById("font-size-slider");
+      const fontOutput = document.getElementById("font-size-output");
+      const fontDecBtn = document.getElementById("font-decrease");
+      const fontIncBtn = document.getElementById("font-increase");
+      const motionToggleBtn = document.getElementById("motion-toggle");
+      const drawerToggleBtn = document.getElementById("header-drawer-toggle");
+      const headerDrawer = document.getElementById("header-drawer");
+
+      if (drawerToggleBtn && headerDrawer) {
+        drawerToggleBtn.addEventListener("click", () => {
+          const isOpen = drawerToggleBtn.getAttribute("aria-expanded") === "true";
+          const nextState = !isOpen;
+          drawerToggleBtn.setAttribute("aria-expanded", String(nextState));
+          headerDrawer.classList.toggle("is-open", nextState);
+        });
+
+        // Цэсний холбоос дээр дарахад жижиг дэлгэц дээр цэсийг эвхэж доош чөлөөтэй шилжүүлнэ
+        headerDrawer.querySelectorAll(".nav-link").forEach((link) => {
+          link.addEventListener("click", () => {
+            if (window.innerWidth <= 960) {
+              drawerToggleBtn.setAttribute("aria-expanded", "false");
+              headerDrawer.classList.remove("is-open");
+            }
+          });
+        });
+      }
+
+      function applyTheme(theme) {
+        const validThemes = ["light", "dark", "contrast"];
+        const chosen = validThemes.includes(theme) ? theme : "light";
+        document.documentElement.setAttribute("data-theme", chosen);
+        themeButtons.forEach((btn) => {
+          const isMatch = btn.getAttribute("data-theme-btn") === chosen;
+          btn.setAttribute("aria-pressed", String(isMatch));
+        });
+        try {
+          localStorage.setItem(STORAGE_KEYS.theme, chosen);
+        } catch (e) {}
+      }
+
+      function applyFontPercent(percent) {
+        const clamped = clamp(Math.round(Number(percent) / 5) * 5, 100, 200);
+        const scale = (clamped / 100).toFixed(2);
+        document.documentElement.style.setProperty("--font-scale", scale);
+        // 135%-иас дээш томруулсан үед толгой хэсэг дэлгэц таглахгүйн тулд sticky-г унтраана
+        document.documentElement.setAttribute("data-large-font", clamped > 135 ? "true" : "false");
+        fontSlider.value = String(clamped);
+        fontOutput.textContent = clamped + "%";
+        try {
+          localStorage.setItem(STORAGE_KEYS.fontScale, String(clamped));
+        } catch (e) {}
+      }
+
+      function applyMotion(reduced) {
+        const mode = reduced ? "reduced" : "full";
+        document.documentElement.setAttribute("data-motion", mode);
+        motionToggleBtn.setAttribute("aria-pressed", String(reduced));
+        motionToggleBtn.textContent = reduced
+          ? "Хөдөлгөөн багасгах: Асаалттай"
+          : "Хөдөлгөөн багасгах: Унтраалттай";
+        try {
+          localStorage.setItem(STORAGE_KEYS.motion, mode);
+        } catch (e) {}
+      }
+
+      // Хадгалсан тохиргоог сэргээх
+      (function initAccessibility() {
+        try {
+          const savedTheme = localStorage.getItem(STORAGE_KEYS.theme);
+          if (savedTheme) applyTheme(savedTheme);
+
+          const savedFont = localStorage.getItem(STORAGE_KEYS.fontScale);
+          if (savedFont) applyFontPercent(savedFont);
+
+          const savedMotion = localStorage.getItem(STORAGE_KEYS.motion);
+          if (savedMotion === "reduced") {
+            applyMotion(true);
+          } else if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            applyMotion(true);
+          }
+        } catch (e) {}
+      })();
+
+      themeButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          applyTheme(btn.getAttribute("data-theme-btn"));
+        });
+      });
+
+      fontSlider.addEventListener("input", (e) => {
+        applyFontPercent(e.target.value);
+      });
+
+      fontDecBtn.addEventListener("click", () => {
+        applyFontPercent(Number(fontSlider.value) - 5);
+      });
+
+      fontIncBtn.addEventListener("click", () => {
+        applyFontPercent(Number(fontSlider.value) + 5);
+      });
+
+      motionToggleBtn.addEventListener("click", () => {
+        const isCurrentlyReduced = motionToggleBtn.getAttribute("aria-pressed") === "true";
+        applyMotion(!isCurrentlyReduced);
+      });
+
+      /* ========================================================================
+         4. ХЯНАЛТЫН САМБАР БА ГРАФИК ШИНЭЧЛЭХ
+         ======================================================================== */
+      const periodButtons = document.querySelectorAll("[data-period]");
+      const activeRecordSelect = document.getElementById("active-record-select");
+
+      function getAggregatedMetrics() {
+        if (records.length === 0) {
+          return {
+            subtitle: "Бүртгэл хоосон байна",
+            score: 0,
+            sourceText: "Тооцооллын горим: Өгөгдөл оруулна уу",
+            asleepMins: 0,
+            recovery: 0,
+            efficiency: 0,
+            windowText: "—",
+            light: 0,
+            deep: 0,
+            rem: 0,
+            awake: 0,
+            chartItems: []
+          };
+        }
+
+        if (currentPeriod === "night") {
+          const rec = records.find((r) => r.id === selectedRecordId) || records[0];
+          const score = calculateSleepScore(rec);
+          const asleepMins = rec.light + rec.deep + rec.rem;
+          const totalInBed = asleepMins + rec.awake;
+          const efficiency = totalInBed > 0 ? Math.round((asleepMins / totalInBed) * 100) : 0;
+
+          return {
+            subtitle: "Сонгосон бичлэг: " + rec.label,
+            score: score,
+            sourceText: rec.autoScore
+              ? "Тооцооллын горим: Үе шатаас автоматаар"
+              : "Тооцооллын горим: Хэрэглэгчийн өгсөн оноо",
+            asleepMins: asleepMins,
+            recovery: calculateRecovery(rec),
+            efficiency: efficiency,
+            windowText: rec.bedtime + " – " + rec.waketime,
+            light: rec.light,
+            deep: rec.deep,
+            rem: rec.rem,
+            awake: rec.awake,
+            chartItems: records.slice(0, 7).reverse().map((r) => ({
+              label: r.label.replace(/\s*\(.*?\)/g, ""),
+              score: calculateSleepScore(r)
+            }))
+          };
+        }
+
+        const subset = currentPeriod === "week" ? records.slice(0, 7) : records.slice(0, 30);
+        const count = subset.length;
+        let sumScore = 0;
+        let sumLight = 0;
+        let sumDeep = 0;
+        let sumRem = 0;
+        let sumAwake = 0;
+        let sumRecovery = 0;
+
+        subset.forEach((r) => {
+          sumScore += calculateSleepScore(r);
+          sumLight += r.light;
+          sumDeep += r.deep;
+          sumRem += r.rem;
+          sumAwake += r.awake;
+          sumRecovery += calculateRecovery(r);
+        });
+
+        const avgLight = Math.round(sumLight / count);
+        const avgDeep = Math.round(sumDeep / count);
+        const avgRem = Math.round(sumRem / count);
+        const avgAwake = Math.round(sumAwake / count);
+        const avgAsleep = avgLight + avgDeep + avgRem;
+        const avgTotal = avgAsleep + avgAwake;
+
+        return {
+          subtitle: currentPeriod === "week"
+            ? "Сүүлийн " + count + " шөнийн дундаж үзүүлэлт"
+            : "Сарын нийт " + count + " бүртгэлийн дундаж",
+          score: Math.round(sumScore / count),
+          sourceText: "Хугацааны дундаж үнэлгээ (" + count + " шөнө)",
+          asleepMins: avgAsleep,
+          recovery: Math.round(sumRecovery / count),
+          efficiency: avgTotal > 0 ? Math.round((avgAsleep / avgTotal) * 100) : 0,
+          windowText: subset[subset.length - 1].bedtime + " – " + subset[0].waketime,
+          light: avgLight,
+          deep: avgDeep,
+          rem: avgRem,
+          awake: avgAwake,
+          chartItems: subset.slice().reverse().map((r) => ({
+            label: r.label.replace(/\s*\(.*?\)/g, ""),
+            score: calculateSleepScore(r)
+          }))
+        };
+      }
+
+      function renderDashboard() {
+        const data = getAggregatedMetrics();
+
+        document.getElementById("view-subtitle").textContent = data.subtitle;
+        document.getElementById("dash-score").textContent = String(data.score);
+        document.getElementById("dash-score-source").textContent = data.sourceText;
+
+        // Цагираг прогресс (r = 56 => тойргийн урт = 351.86)
+        const circumference = 351.86;
+        const offset = circumference - (data.score / 100) * circumference;
+        document.getElementById("score-ring-progress").style.strokeDashoffset = offset.toFixed(2);
+
+        const status = getScoreStatus(data.score);
+        const badgeEl = document.getElementById("dash-status-badge");
+        badgeEl.textContent = status.text;
+        badgeEl.className = "status-pill " + status.cls;
+
+        document.getElementById("dash-total-duration").textContent = formatMinutes(data.asleepMins);
+        document.getElementById("dash-recovery").textContent = data.recovery + "%";
+        document.getElementById("dash-efficiency").textContent = data.efficiency + "%";
+        document.getElementById("dash-window").textContent = data.windowText;
+
+        // Үе шатуудын хувь ба зураас
+        const totalStageMins = data.light + data.deep + data.rem + data.awake;
+        const pct = (val) => (totalStageMins > 0 ? Math.round((val / totalStageMins) * 100) : 0);
+
+        const pLight = pct(data.light);
+        const pDeep = pct(data.deep);
+        const pRem = pct(data.rem);
+        const pAwake = Math.max(0, 100 - (pLight + pDeep + pRem));
+
+        document.getElementById("bar-light").style.width = pLight + "%";
+        document.getElementById("bar-deep").style.width = pDeep + "%";
+        document.getElementById("bar-rem").style.width = pRem + "%";
+        document.getElementById("bar-awake").style.width = pAwake + "%";
+
+        document.getElementById("stat-light").textContent = data.light + " мин (" + pLight + "%)";
+        document.getElementById("stat-deep").textContent = data.deep + " мин (" + pDeep + "%)";
+        document.getElementById("stat-rem").textContent = data.rem + " мин (" + pRem + "%)";
+        document.getElementById("stat-awake").textContent = data.awake + " мин (" + pAwake + "%)";
+
+        // Чиг хандлагын баганан график
+        const trendContainer = document.getElementById("trend-chart");
+        trendContainer.innerHTML = "";
+        data.chartItems.forEach((item) => {
+          const col = document.createElement("div");
+          col.className = "trend-col";
+
+          const scoreTag = document.createElement("span");
+          scoreTag.className = "trend-score-tag";
+          scoreTag.textContent = String(item.score);
+
+          const track = document.createElement("div");
+          track.className = "trend-bar-track";
+
+          const fill = document.createElement("div");
+          fill.className = "trend-bar-fill";
+          fill.style.height = item.score + "%";
+
+          const lbl = document.createElement("span");
+          lbl.className = "trend-label";
+          lbl.textContent = item.label;
+
+          track.appendChild(fill);
+          col.appendChild(scoreTag);
+          col.appendChild(track);
+          col.appendChild(lbl);
+          trendContainer.appendChild(col);
+        });
+      }
+
+      function renderRecordSelectorsAndList() {
+        // Сонгогч цэс шинэчлэх
+        activeRecordSelect.innerHTML = "";
+        records.forEach((rec) => {
+          const opt = document.createElement("option");
+          opt.value = rec.id;
+          opt.textContent = rec.label + " — " + calculateSleepScore(rec) + " оноо";
+          if (rec.id === selectedRecordId) opt.selected = true;
+          activeRecordSelect.appendChild(opt);
+        });
+
+        // Хадгалсан бичлэгийн жагсаалт шинэчлэх
+        const listEl = document.getElementById("records-list");
+        listEl.innerHTML = "";
+
+        records.forEach((rec) => {
+          const score = calculateSleepScore(rec);
+          const item = document.createElement("div");
+          item.className = "record-item" + (rec.id === selectedRecordId ? " active-record" : "");
+
+          const info = document.createElement("div");
+          info.className = "record-info";
+
+          const title = document.createElement("div");
+          title.className = "record-title";
+          title.textContent = rec.label + " (" + score + "/100 оноо)";
+
+          const meta = document.createElement("div");
+          meta.className = "record-meta";
+          meta.textContent =
+            rec.bedtime + " – " + rec.waketime +
+            " • Хөнгөн: " + rec.light + "м, Гүн: " + rec.deep + "м, REM: " + rec.rem + "м, Сэрэлт: " + rec.awake + "м";
+
+          info.appendChild(title);
+          info.appendChild(meta);
+
+          const btns = document.createElement("div");
+          btns.className = "record-btns";
+
+          const viewBtn = document.createElement("button");
+          viewBtn.type = "button";
+          viewBtn.className = "pill-btn";
+          viewBtn.textContent = "Харах";
+          viewBtn.setAttribute("aria-label", rec.label + " бичлэгийг самбарт харах");
+          viewBtn.addEventListener("click", () => {
+            selectedRecordId = rec.id;
+            currentPeriod = "night";
+            updatePeriodButtons();
+            renderRecordSelectorsAndList();
+            renderDashboard();
+          });
+
+          const editBtn = document.createElement("button");
+          editBtn.type = "button";
+          editBtn.className = "pill-btn";
+          editBtn.textContent = "Засах";
+          editBtn.setAttribute("aria-label", rec.label + " бичлэгийг засах");
+          editBtn.addEventListener("click", () => {
+            startEditingRecord(rec);
+          });
+
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "pill-btn btn-danger";
+          delBtn.textContent = "Устгах";
+          delBtn.setAttribute("aria-label", rec.label + " бичлэгийг устгах");
+          delBtn.addEventListener("click", () => {
+            if (records.length <= 1) {
+              document.getElementById("form-status-msg").textContent =
+                "Хамгийн багадаа нэг бичлэг үлдэх шаардлагатай тул устгах боломжгүй.";
+              return;
+            }
+            records = records.filter((r) => r.id !== rec.id);
+            if (selectedRecordId === rec.id) {
+              selectedRecordId = records[0].id;
+            }
+            saveRecords();
+            renderRecordSelectorsAndList();
+            renderDashboard();
+            document.getElementById("form-status-msg").textContent = "Сонгосон бичлэгийг амжилттай устгалаа.";
+          });
+
+          btns.appendChild(viewBtn);
+          btns.appendChild(editBtn);
+          btns.appendChild(delBtn);
+
+          item.appendChild(info);
+          item.appendChild(btns);
+          listEl.appendChild(item);
+        });
+      }
+
+      function updatePeriodButtons() {
+        periodButtons.forEach((btn) => {
+          btn.setAttribute("aria-pressed", String(btn.getAttribute("data-period") === currentPeriod));
+        });
+      }
+
+      periodButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          currentPeriod = btn.getAttribute("data-period");
+          updatePeriodButtons();
+          renderDashboard();
+        });
+      });
+
+      activeRecordSelect.addEventListener("change", (e) => {
+        selectedRecordId = e.target.value;
+        currentPeriod = "night";
+        updatePeriodButtons();
+        renderRecordSelectorsAndList();
+        renderDashboard();
+      });
+
+      /* ========================================================================
+         5. ХЭРЭГЛЭГЧИЙН БҮРТГЭЛИЙН МАЯГТ (НЭМЭХ, ЗАСАХ, ОНОО ӨГӨХ)
+         ======================================================================== */
+      const sleepForm = document.getElementById("sleep-form");
+      const editIdInput = document.getElementById("edit-record-id");
+      const formModeTitle = document.getElementById("form-mode-title");
+      const autoScoreCheckbox = document.getElementById("auto-score-checkbox");
+      const manualSlider = document.getElementById("manual-score-slider");
+      const manualNumber = document.getElementById("manual-score-number");
+      const cancelEditBtn = document.getElementById("cancel-edit-btn");
+      const formStatusMsg = document.getElementById("form-status-msg");
+
+      function syncManualControlsState() {
+        const isAuto = autoScoreCheckbox.checked;
+        manualSlider.disabled = isAuto;
+        manualNumber.disabled = isAuto;
+      }
+
+      autoScoreCheckbox.addEventListener("change", syncManualControlsState);
+
+      manualSlider.addEventListener("input", (e) => {
+        manualNumber.value = e.target.value;
+      });
+
+      manualNumber.addEventListener("input", (e) => {
+        const val = clamp(Number(e.target.value) || 0, 0, 100);
+        manualSlider.value = String(val);
+      });
+
+      function startEditingRecord(rec) {
+        editIdInput.value = rec.id;
+        formModeTitle.textContent = "Бичлэг засах: " + rec.label;
+        document.getElementById("input-label").value = rec.label;
+        document.getElementById("input-bedtime").value = rec.bedtime;
+        document.getElementById("input-waketime").value = rec.waketime;
+        document.getElementById("input-light").value = rec.light;
+        document.getElementById("input-deep").value = rec.deep;
+        document.getElementById("input-rem").value = rec.rem;
+        document.getElementById("input-awake").value = rec.awake;
+
+        autoScoreCheckbox.checked = Boolean(rec.autoScore);
+        const scoreVal = calculateSleepScore(rec);
+        manualSlider.value = String(scoreVal);
+        manualNumber.value = String(scoreVal);
+        syncManualControlsState();
+
+        cancelEditBtn.hidden = false;
+        document.getElementById("save-record-btn").textContent = "Өөрчлөлтийг хадгалах";
+        formStatusMsg.textContent = "Та одоо «" + rec.label + "» бичлэгийг засварлаж байна.";
+        document.getElementById("input-label").focus();
+      }
+
+      function resetFormToNewMode() {
+        editIdInput.value = "";
+        formModeTitle.textContent = "Шинэ шөнийн бичлэг нэмэх";
+        document.getElementById("input-label").value = "";
+        autoScoreCheckbox.checked = true;
+        syncManualControlsState();
+        cancelEditBtn.hidden = true;
+        document.getElementById("save-record-btn").textContent = "Бичлэг хадгалах";
+      }
+
+      cancelEditBtn.addEventListener("click", () => {
+        resetFormToNewMode();
+        formStatusMsg.textContent = "Засварлах үйлдлийг цуцаллаа.";
+      });
+
+      sleepForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        const labelText = document.getElementById("input-label").value.trim();
+        if (!labelText) {
+          formStatusMsg.textContent = "Огноо эсвэл шөнийн нэрийг оруулна уу.";
+          document.getElementById("input-label").focus();
+          return;
+        }
+
+        const newObj = {
+          id: editIdInput.value || ("rec-" + Date.now()),
+          label: labelText,
+          bedtime: document.getElementById("input-bedtime").value || "23:00",
+          waketime: document.getElementById("input-waketime").value || "07:00",
+          light: clamp(Number(document.getElementById("input-light").value) || 0, 0, 900),
+          deep: clamp(Number(document.getElementById("input-deep").value) || 0, 0, 600),
+          rem: clamp(Number(document.getElementById("input-rem").value) || 0, 0, 600),
+          awake: clamp(Number(document.getElementById("input-awake").value) || 0, 0, 480),
+          autoScore: autoScoreCheckbox.checked,
+          manualScore: clamp(Number(manualNumber.value) || 0, 0, 100)
+        };
+
+        if (editIdInput.value) {
+          records = records.map((r) => (r.id === editIdInput.value ? newObj : r));
+          formStatusMsg.textContent = "«" + newObj.label + "» бичлэгийн өөрчлөлт амжилттай хадгалагдлаа.";
+        } else {
+          records.unshift(newObj);
+          formStatusMsg.textContent = "Шинэ бичлэг «" + newObj.label + "» амжилттай нэмэгдлээ.";
+        }
+
+        selectedRecordId = newObj.id;
+        currentPeriod = "night";
+        saveRecords();
+        resetFormToNewMode();
+        updatePeriodButtons();
+        renderRecordSelectorsAndList();
+        renderDashboard();
+      });
+
+      document.getElementById("reset-demo-btn").addEventListener("click", () => {
+        records = JSON.parse(JSON.stringify(DEFAULT_RECORDS));
+        selectedRecordId = records[0].id;
+        currentPeriod = "night";
+        saveRecords();
+        resetFormToNewMode();
+        updatePeriodButtons();
+        renderRecordSelectorsAndList();
+        renderDashboard();
+        formStatusMsg.textContent = "Анхдагч жишээ өгөгдлийг бүрэн сэргээлээ.";
+      });
+
+      /* ========================================================================
+         6. АШИГЛАХ ЗААВРЫН АЛХАМ ШИЛЖИЛТ
+         ======================================================================== */
+      const modeAllBtn = document.getElementById("guide-mode-all");
+      const modeStepBtn = document.getElementById("guide-mode-step");
+      const prevStepBtn = document.getElementById("guide-prev-btn");
+      const nextStepBtn = document.getElementById("guide-next-btn");
+      const stepCards = document.querySelectorAll(".step-card");
+
+      function updateGuideView() {
+        modeAllBtn.setAttribute("aria-pressed", String(!guideStepMode));
+        modeStepBtn.setAttribute("aria-pressed", String(guideStepMode));
+        prevStepBtn.hidden = !guideStepMode;
+        nextStepBtn.hidden = !guideStepMode;
+
+        stepCards.forEach((card) => {
+          const stepNum = Number(card.getAttribute("data-step"));
+          if (!guideStepMode) {
+            card.hidden = false;
+            card.classList.remove("highlighted-step");
+          } else {
+            const isCurrent = stepNum === activeGuideStep;
+            card.hidden = !isCurrent;
+            card.classList.toggle("highlighted-step", isCurrent);
+          }
+        });
+      }
+
+      modeAllBtn.addEventListener("click", () => {
+        guideStepMode = false;
+        updateGuideView();
+      });
+
+      modeStepBtn.addEventListener("click", () => {
+        guideStepMode = true;
+        activeGuideStep = 1;
+        updateGuideView();
+      });
+
+      prevStepBtn.addEventListener("click", () => {
+        activeGuideStep = activeGuideStep > 1 ? activeGuideStep - 1 : stepCards.length;
+        updateGuideView();
+      });
+
+      nextStepBtn.addEventListener("click", () => {
+        activeGuideStep = activeGuideStep < stepCards.length ? activeGuideStep + 1 : 1;
+        updateGuideView();
+      });
+
+      /* ========================================================================
+         7. САНАЛ АСУУЛГА БА ХУВИЙН ЗӨВЛӨМЖ
+         ======================================================================== */
+      const surveyForm = document.getElementById("survey-form");
+      const surveyResultBox = document.getElementById("survey-result-box");
+
+      surveyForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        const bedtime = document.getElementById("survey-bedtime").value;
+        const morning = document.getElementById("survey-morning").value;
+        const barrier = document.getElementById("survey-barrier").value;
+        const goal = document.getElementById("survey-goal").value;
+
+        const tips = [];
+
+        if (bedtime === "late") {
+          tips.push("Орой 00:00-аас хойш унтах нь Гүн нойрны эхний мөчлөгийг богиносгодог тул унтах цагаа 15–20 минутаар аажмаар урагшлуулаарай.");
+        } else if (bedtime === "early") {
+          tips.push("Эрт унтдаг таны дадал нь биеийн байгалийн хэмнэлтэй маш сайн зохицож байна.");
+        } else {
+          tips.push("22:30–00:00 хооронд тогтмол унтах нь сэргээлтийн оноог тогтвортой өндөр байлгахад тустай.");
+        }
+
+        if (barrier === "screen") {
+          tips.push("Унтахаас 45 минутын өмнө утас, дэлгэцийн гэрлийг багасгавал REM болон Гүн нойрны чанар мэдэгдэхүйц сайжирна.");
+        } else if (barrier === "stress") {
+          tips.push("Орондоо орохоос өмнө маргаашийн 3 чухал ажлаа цаасан дээр буулгаж бичих нь бодлын ачааллыг хөнгөлнө.");
+        } else if (barrier === "schedule") {
+          tips.push("Амралтын өдрүүдэд ч сэрэх цагаа 30 минутаас илүү зөрүүлэхгүй барихыг хичээгээрэй.");
+        } else {
+          tips.push("Шөнө сэрэх үед цаг руу харалгүй, тайван гүн амьсгалын дасгал хийх нь буцаж хурдан унтахад тусалдаг.");
+        }
+
+        if (morning === "tired" || goal === "deep") {
+          tips.push("Өглөө сэрснээс хойш 15 минутын дотор байгалийн гэрэлд гарах нь шөнийн гүн нойрны дааврын ялгаралтыг дэмждэг.");
+        }
+
+        surveyResultBox.innerHTML =
+          "<h3 style='margin:0 0 0.5rem 0; font-size:1.1rem; font-weight:800;'>Таны хариултад үндэслэсэн хураангуй зөвлөмж</h3>" +
+          "<ul style='margin:0; padding-left:1.25rem; display:grid; gap:0.45rem;'>" +
+          tips.map((t) => "<li>" + t + "</li>").join("") +
+          "</ul>";
+        surveyResultBox.hidden = false;
+      });
+
+      /* ========================================================================
+         8. ЭХЛЭХ ҮЕИЙН ДҮРСЛЭЛ
+         ======================================================================== */
+      syncManualControlsState();
+      renderRecordSelectorsAndList();
+      renderDashboard();
+    })();
+  </script>
+</body>
+</html>
