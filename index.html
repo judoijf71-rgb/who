@@ -2674,6 +2674,67 @@
       renderRecordSelectorsAndList();
       renderDashboard();
     })();
-  </script>
+  // ===== SUPABASE INTEGRATION =====
+const SUPABASE_URL = "https://pmxrltqrzvyfeeoayolk.supabase.co";
+const SUPABASE_KEY = "sb_publishable_AS0iyyS0T5d8mnX4l5ABUQ_3Bu8rehw";
+
+const supabaseHeaders = {
+  "apikey": SUPABASE_KEY,
+  "Authorization": `Bearer ${SUPABASE_KEY}`,
+  "Content-Type": "application/json",
+  "Prefer": "return=representation"
+};
+
+// Өгөгдлийг Supabase-аас татаж авах (GET)
+async function loadRecordsFromSupabase() {
+  try {
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/sleep_records?order=created_at.desc`, {
+      method: "GET",
+      headers: supabaseHeaders
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    console.log("Supabase-аас ирсэн өгөгдөл:", data);
+    return data;
+  } catch (err) {
+    console.error("Supabase унших алдаа:", err);
+    return null;
+  }
+}
+
+// Шинэ бичлэг Supabase руу хадгалах (POST)
+async function saveRecordToSupabase(record) {
+  try {
+    const payload = {
+      id: String(record.id || Date.now()),
+      label: record.label || "Шинэ бичлэг",
+      bedtime: record.bedtime || "23:00",
+      waketime: record.waketime || "07:00",
+      light: Number(record.light || 0),
+      deep: Number(record.deep || 0),
+      rem: Number(record.rem || 0),
+      awake: Number(record.awake || 0),
+      auto_score: Boolean(record.auto_score ?? true),
+      manual_score: Number(record.manual_score ?? 80)
+    };
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/sleep_records`, {
+      method: "POST",
+      headers: supabaseHeaders,
+      body: JSON.stringify(payload)
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const saved = await res.json();
+    console.log("Supabase-д хадгалагдлаа:", saved);
+    return saved;
+  } catch (err) {
+    console.error("Supabase хадгалах алдаа:", err);
+    return null;
+  }
+}
+
+// Сайт ачаалах үед холболтыг автоматаар шалгах
+window.addEventListener("DOMContentLoaded", () => {
+  loadRecordsFromSupabase();
+});</script>
 </body>
 </html>
